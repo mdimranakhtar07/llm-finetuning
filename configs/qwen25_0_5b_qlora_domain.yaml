@@ -1,0 +1,18 @@
+# Qwen2.5-0.5B + QLoRA for a small domain dataset
+base_model: Qwen/Qwen2.5-0.5B
+dataset: HuggingFaceH4/ultrachat_200k
+output_dir: checkpoints/qwen25-0.5b-qlora
+
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+seq_len: 2048
+batch_size: 2
+grad_accum: 8
+lr: 1.0e-4
+epochs: 1
+warmup_ratio: 0.03
+
+seed: 42
